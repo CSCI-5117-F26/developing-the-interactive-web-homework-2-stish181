@@ -1,12 +1,15 @@
 <script lang="ts">
+	import { getContext } from 'svelte';
+	import type { Todo } from '#lib/todos.ts';
+
 	let text = $state('');
-	let todos = $state([{ id: '1', text: 'todo 1' }]);
+	const todos = getContext<Todo[]>('todos');
 
 	function addTodo(event: SubmitEvent) {
 		event.preventDefault();
 		const trimmedText = text.trim();
 		if (!trimmedText) return;
-		todos.unshift({ id: crypto.randomUUID(), text: trimmedText });
+		todos.unshift({ id: crypto.randomUUID(), text: trimmedText, done: false });
 		text = '';
 	}
 </script>
@@ -18,12 +21,11 @@
 	<button type="submit">Add todo</button>
 </form>
 <ul>
-	{#each todos as todo (todo.id)}
+	{#each todos.filter(todo => !todo.done) as todo (todo.id)}
 		<li>
 			<a href="/todo/{todo.id}">{todo.text}</a>
-			<label><input type="checkbox" onchange={() => todos = todos.filter(item => item.id !== todo.id)} /> Done</label>
+			<label><input type="checkbox" onchange={() => todo.done = true} /> Done</label>
 		</li>
 	{/each}
 </ul>
 <a href="/done">View done items</a>
-
