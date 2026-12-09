@@ -12,3 +12,14 @@
 	{/each}
 </ul>
 <a href="/todos">Back to todos</a>
+
+<style>
+	li > a {
+		display: inline-block;
+		max-width: 60vw;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		vertical-align: middle;
+	}
+</style>
