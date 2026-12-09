@@ -11,7 +11,7 @@ export const load: PageServerLoad = async () => {
 };
 
 export const actions = {
-	default: async ({ request }) => {
+	create: async ({ request }) => {
 		const form = await request.formData();
 		const text = form.get('todo');
 		if (typeof text !== 'string' || !text.trim()) {
@@ -23,5 +23,12 @@ export const actions = {
 			done: false,
 			createdAt: new Date()
 		});
+	},
+	complete: async ({ request }) => {
+		const form = await request.formData();
+		const id = form.get('id');
+		if (typeof id === 'string') {
+			await todos.updateOne({ id }, { $set: { done: true } });
+		}
 	}
 } satisfies Actions;

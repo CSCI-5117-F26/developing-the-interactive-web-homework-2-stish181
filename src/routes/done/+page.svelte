@@ -1,13 +1,12 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
-	import type { Todo } from '#lib/todos.ts';
+	import type { PageProps } from './$types';
 
-	const todos = getContext<Todo[]>('todos');
+	let { data }: PageProps = $props();
 </script>
 
 <h1>Done items</h1>
 <ul>
-	{#each todos.filter(todo => todo.done) as todo (todo.id)}
+	{#each data.todos as todo (todo.id)}
 		<li><a href="/todo/{todo.id}"><s>{todo.text}</s></a></li>
 	{/each}
 </ul>

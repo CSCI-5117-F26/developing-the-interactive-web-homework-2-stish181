@@ -1,28 +1,20 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
-	import { page } from '$app/state';
-	import type { Todo } from '#lib/todos.ts';
+	import { enhance } from '$app/forms';
+	import type { PageProps } from './$types';
 
-	const todos = getContext<Todo[]>('todos');
-	const todo = $derived(todos.find(todo => todo.id === page.params.id));
-	let text = $derived(todo?.text ?? '');
-
-	function saveTodo(event: SubmitEvent) {
-		event.preventDefault();
-		if (!todo || !text.trim()) return;
-		todo.text = text.trim();
-	}
+	let { data, form }: PageProps = $props();
 </script>
 
-{#if todo}
-	<h1>To-do item</h1>
-	<form onsubmit={saveTodo}>
-		<label for="todo">To-do text</label>
-		<textarea id="todo" name="todo" bind:value={text} required></textarea>
-		<button type="submit">Save</button>
-	</form>
-	<label><input type="checkbox" checked={todo.done} disabled={todo.done} onchange={() => todo.done = true} /> Done</label>
-{:else}
-	<h1>Page not found</h1>
+<h1>To-do item</h1>
+<form method="POST" action="?/save" use:enhance={() => async ({ update }) => { await update({ reset: false }); }}>
+	<label for="todo">To-do text</label>
+	<textarea id="todo" name="todo" value={data.todo.text} required></textarea>
+	<button type="submit">Save</button>
+</form>
+{#if form?.message}
+	<p>{form.message}</p>
 {/if}
+<form method="POST" action="?/complete" use:enhance>
+	<button type="submit" disabled={data.todo.done}>Done</button>
+</form>
 <a href="/todos">Back to todos</a>
