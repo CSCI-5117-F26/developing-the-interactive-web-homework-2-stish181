@@ -9,6 +9,13 @@
 <form method="POST" action="?/save" use:enhance={() => async ({ update }) => { await update({ reset: false }); }}>
 	<label for="todo">To-do text</label>
 	<textarea id="todo" name="todo" value={data.todo.text} required></textarea>
+	<label for="category">Category</label>
+	<select id="category" name="categoryId">
+		<option value="" selected={!data.todo.categoryId}>No category</option>
+		{#each data.categories as category (category.id)}
+			<option value={category.id} selected={category.id === data.todo.categoryId}>{category.name}</option>
+		{/each}
+	</select>
 	<button type="submit">Save</button>
 </form>
 {#if form?.message}

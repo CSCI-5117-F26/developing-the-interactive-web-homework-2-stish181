@@ -27,6 +27,24 @@
 </ul>
 <a href="/done">View done items</a>
 
+<h2>Categories</h2>
+<form method="POST" action="?/createCategory" use:enhance>
+	<label for="category">New category</label>
+	<input id="category" name="name" type="text" required />
+	<button type="submit">Add category</button>
+</form>
+<ul>
+	{#each data.categories as category (category.id)}
+		<li>
+			<a href="/todos/{category.id}">{category.name}</a>
+			<form method="POST" action="?/deleteCategory" use:enhance>
+				<input type="hidden" name="id" value={category.id} />
+				<button type="submit">Delete category</button>
+			</form>
+		</li>
+	{/each}
+</ul>
+
 <style>
 	li > form {
 		display: inline;

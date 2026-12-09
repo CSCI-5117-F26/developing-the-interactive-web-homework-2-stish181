@@ -11,7 +11,7 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Link to Site
 
-<https://TODO.com/>
+<https://developing-the-interactive-web-home-six.vercel.app/>
 
 ## Challenge Task
 
@@ -21,4 +21,6 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Any Extra Notes?
 
-Fill in this with anything else you would like us to know about your submission.
+Ai acknowkledgments: I was having a ton of trouble with Better Auth so I used AI to debug that and also point me towards using google sso, The issue is that I uploaded my env file to vercel so it was pointing to my local google callback. Another issue was that it I had to allow all IP addresses on Google Auth
+
+I also use prettier 

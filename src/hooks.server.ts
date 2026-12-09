@@ -10,7 +10,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		event.locals.session = session?.session ?? null;
 		event.locals.user = session?.user ?? null;
 		const route = event.route.id;
-		if (['/todos', '/done', '/todo/[id]'].includes(route ?? '') && !event.locals.user) {
+		if (['/todos', '/todos/[category]', '/done', '/done/[category]', '/todo/[id]'].includes(route ?? '') && !event.locals.user) {
 			redirect(303, '/');
 		}
 		if (route === '/' && event.locals.user) redirect(303, '/todos');
